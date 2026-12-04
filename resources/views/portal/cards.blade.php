@@ -1,0 +1,9 @@
+@extends('portal.layout')
+@section('title','Карты')
+@section('crumb','Все карты')
+@section('content')
+<div class="page-head"><div class="eyebrow"><span class="line"></span> БИБЛИОТЕКА АРЕНЫ</div><h1>Каталог карт<span class="accent-dot">.</span></h1><p>Исследуй коллекцию: тип, редкость, арена, стоимость эликсира и описание.</p></div>
+<form class="filter-row" action="{{ route('cards') }}" method="get"><label class="search-field"><span>⌕</span><input name="q" value="{{ $q }}" placeholder="Поиск по названию..." aria-label="Поиск по названию"></label><select name="type" aria-label="Тип карты"><option value="">Все типы</option>@foreach(['Troop'=>'Войска','Spell'=>'Заклинания','Building'=>'Здания'] as $key=>$label)<option value="{{ $key }}" @selected($type===$key)>{{ $label }}</option>@endforeach</select><button class="btn btn-dark" type="submit">Найти →</button><span class="result-count">НАЙДЕНО: <b>{{ count($filtered) }}</b> / {{ count($all) }}</span></form>
+<div class="catalog-grid">@forelse($filtered as $card)<article class="catalog-card"><div class="catalog-image"><img src="https://cdn.royaleapi.com/static/img/cards-150/{{ $card['key'] }}.png" alt="{{ $card['name'] }}" loading="lazy" onerror="this.style.display='none'"><span class="elixir badge">◈ {{ $card['elixir'] }}</span></div><div class="catalog-info"><span class="rarity">{{ $card['rarity_label'] }} / {{ $card['type_label'] }}</span><h3>{{ $card['name'] }}</h3><p>{{ $card['description'] }}</p><div class="catalog-foot"><span>АРЕНА {{ $card['arena'] }}</span><a href="{{ route('decks') }}">В колоду ↗</a></div></div></article>@empty<div class="empty">Карты не найдены. Попробуйте другой запрос.</div>@endforelse</div>
+<p class="disclaimer">Данные карт — снимок открытого набора RoyaleAPI (2023). Он может не включать новые карты и изменения баланса; это не актуальные значения урона/здоровья.</p>
+@endsection
